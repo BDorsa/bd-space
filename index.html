@@ -338,9 +338,19 @@ body {
   border: 1px solid rgba(110, 231, 183, 0.3);
 }
 
-textarea, input[type="text"], input[type="password"] {
+.btn-danger {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+textarea, input[type="text"], input[type="password"], input[type="file"] {
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   color: white;
   background: rgba(16, 185, 129, 0.08);
   border: 1px solid rgba(110, 231, 183, 0.25);
@@ -353,7 +363,7 @@ textarea, input[type="text"], input[type="password"] {
 }
 
 textarea {
-  height: 190px;
+  height: 110px;
   resize: none;
 }
 
@@ -370,51 +380,19 @@ textarea:focus, input:focus {
   font-size: 13.5px;
   line-height: 1.7;
   color: #ecfdf5;
-}
-
-#paintCanvas {
-  width: 100%;
-  height: 240px;
-  background: #06120c;
-  border: 1.5px solid rgba(110, 231, 183, 0.35);
-  border-radius: 18px;
-  touch-action: none;
-  cursor: crosshair;
-  display: block;
-}
-
-.paint-tools {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin: 12px 0;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 10px;
+  word-break: break-word;
 }
 
-.colors {
-  display: flex;
-  gap: 8px;
-}
-
-.color-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  cursor: pointer;
-}
-
-.color-dot.active {
-  border-color: white;
-  transform: scale(1.15);
-}
-
-.status-msg {
-  font-size: 12px;
-  color: #4ade80;
-  margin-top: 8px;
-  text-align: center;
+.admin-box {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px dashed rgba(110, 231, 183, 0.35);
+  background: rgba(16, 185, 129, 0.06);
 }
 
 .gallery-grid {
@@ -424,6 +402,10 @@ textarea:focus, input:focus {
   margin-top: 16px;
 }
 
+.gallery-card {
+  position: relative;
+}
+
 .gallery-photo {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -431,6 +413,20 @@ textarea:focus, input:focus {
   border-radius: 16px;
   border: 1px solid rgba(110, 231, 183, 0.25);
   background: rgba(16, 185, 129, 0.08);
+  display: block;
+}
+
+.gallery-del {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(2, 6, 4, 0.82);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
 }
 </style>
 </head>
@@ -554,51 +550,17 @@ textarea:focus, input:focus {
   <div class="window" id="music">
     <div class="top-bar">
       <button type="button" class="back" data-close>← Home</button>
+      <button type="button" class="btn btn-outline unlock-toggle">🔒 Edit</button>
     </div>
     <div class="content">
       <h2>My Music</h2>
       <p>Songs that feel like me:</p>
+      <div id="musicList"></div>
 
-      <div class="item">
-        <span><strong>The Place I Left Behind</strong><br><small style="color:#86efac;">The Deep Dark Woods</small></span>
-        <a class="btn" style="text-decoration:none;" target="_blank" rel="noopener"
-           href="https://www.google.com/search?q=The+Place+I+Left+Behind+The+Deep+Dark+Woods">Listen</a>
-      </div>
-
-      <div class="item">
-        <span><strong>I'm Gonna Be (500 Miles)</strong><br><small style="color:#86efac;">The Proclaimers</small></span>
-        <a class="btn" style="text-decoration:none;" target="_blank" rel="noopener"
-           href="https://www.google.com/search?q=Im+Gonna+Be+500+Miles+The+Proclaimers">Listen</a>
-      </div>
-
-      <div class="item">
-        <span><strong>Love Song</strong><br><small style="color:#86efac;">Idles</small></span>
-        <a class="btn" style="text-decoration:none;" target="_blank" rel="noopener"
-           href="https://www.google.com/search?q=Love+Song+Idles">Listen</a>
-      </div>
-
-      <div class="item">
-        <span><strong>Street Spirit (Fade Out)</strong><br><small style="color:#86efac;">Radiohead</small></span>
-        <a class="btn" style="text-decoration:none;" target="_blank" rel="noopener"
-           href="https://www.google.com/search?q=Street+Spirit+Radiohead">Listen</a>
-      </div>
-
-      <div class="item">
-        <span><strong>Hotel California</strong><br><small style="color:#86efac;">Eagles</small></span>
-        <a class="btn" style="text-decoration:none;" target="_blank" rel="noopener"
-           href="https://www.google.com/search?q=Hotel+California+Eagles">Listen</a>
-      </div>
-
-      <div class="item">
-        <span><strong>Crosses</strong><br><small style="color:#86efac;">José González</small></span>
-        <a class="btn" style="text-decoration:none;" target="_blank" rel="noopener"
-           href="https://www.google.com/search?q=Crosses+Jose+Gonzalez">Listen</a>
-      </div>
-
-      <div class="item">
-        <span><strong>California Dreamin'</strong><br><small style="color:#86efac;">The Mamas &amp; the Papas</small></span>
-        <a class="btn" style="text-decoration:none;" target="_blank" rel="noopener"
-           href="https://www.google.com/search?q=California+Dreamin+The+Mamas+and+the+Papas">Listen</a>
+      <div class="admin-box admin-only" style="display: none;">
+        <input type="text" id="newSongTitle" placeholder="Song title...">
+        <input type="text" id="newSongArtist" placeholder="Artist name...">
+        <button type="button" class="btn" style="width: 100%; padding: 11px;" id="addSongBtn">+ Add Song</button>
       </div>
     </div>
   </div>
@@ -607,18 +569,17 @@ textarea:focus, input:focus {
   <div class="window" id="gallery">
     <div class="top-bar">
       <button type="button" class="back" data-close>← Home</button>
+      <button type="button" class="btn btn-outline unlock-toggle">🔒 Edit</button>
     </div>
     <div class="content">
       <h2>Gallery</h2>
       <p>Little moments worth remembering.</p>
-      <div class="gallery-grid">
-        <img class="gallery-photo" src="photo1.jpg" alt="Photo 1">
-        <img class="gallery-photo" src="photo2.jpg" alt="Photo 2">
-        <img class="gallery-photo" src="photo3.jpg" alt="Photo 3">
-        <img class="gallery-photo" src="photo4.jpg" alt="Photo 4">
-        <img class="gallery-photo" src="photo5.jpg" alt="Photo 5">
-        <img class="gallery-photo" src="photo6.jpg" alt="Photo 6">
-        <img class="gallery-photo" src="photo7.jpg" alt="Photo 7">
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <div class="admin-box admin-only" style="display: none;">
+        <p style="font-size: 12px; margin-top: 0;">Select a photo to add directly:</p>
+        <input type="file" id="newPhotoFile" accept="image/*">
+        <button type="button" class="btn" style="width: 100%; padding: 11px;" id="addPhotoBtn">+ Upload Photo</button>
       </div>
     </div>
   </div>
@@ -653,77 +614,16 @@ textarea:focus, input:focus {
   <div class="window" id="notes">
     <div class="top-bar">
       <button type="button" class="back" data-close>← Home</button>
-      <button type="button" class="btn btn-outline" id="unlockBtn">🔒 Edit</button>
+      <button type="button" class="btn btn-outline unlock-toggle">🔒 Edit</button>
     </div>
     <div class="content">
       <h2>My Notes</h2>
       <p>Personal thoughts (Read-only for visitors).</p>
       <div id="notesList"></div>
-      <div id="adminNoteArea" style="display: none; margin-top: 15px;">
-        <textarea id="newNoteInput" style="height: 100px;" placeholder="Write a new note..."></textarea>
+      <div class="admin-box admin-only" style="display: none;">
+        <textarea id="newNoteInput" placeholder="Write a new note..."></textarea>
         <button type="button" class="btn" style="width: 100%; padding: 11px;" id="addNoteBtn">+ Add Note</button>
       </div>
-    </div>
-  </div>
-
-  <!-- PAINT -->
-  <div class="window" id="paint">
-    <div class="top-bar">
-      <button type="button" class="back" data-close>← Home</button>
-      <button type="button" class="btn btn-outline" id="clearCanvasBtn">Clear</button>
-    </div>
-    <div class="content">
-      <h2>Paint</h2>
-      <p>Draw something and write your name so Dorsa knows who made it!</p>
-
-      <input type="text" id="painterName" placeholder="Your name (required to submit)">
-      <canvas id="paintCanvas" width="310" height="240"></canvas>
-
-      <div class="paint-tools">
-        <div class="colors">
-          <div class="color-dot active" data-color="#4ade80" style="background: #4ade80;"></div>
-          <div class="color-dot" data-color="#ffffff" style="background: #ffffff;"></div>
-          <div class="color-dot" data-color="#facc15" style="background: #facc15;"></div>
-          <div class="color-dot" data-color="#f43f5e" style="background: #f43f5e;"></div>
-          <div class="color-dot" data-color="#38bdf8" style="background: #38bdf8;"></div>
-        </div>
-        <button type="button" class="btn btn-outline" data-color="#06120c">Eraser</button>
-      </div>
-
-      <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn btn-outline" style="flex: 1;" id="downloadArtBtn">Save Image</button>
-        <button type="button" class="btn" style="flex: 1;" id="sendArtBtn">Submit to Dorsa</button>
-      </div>
-      <div class="status-msg" id="paintStatus"></div>
-
-      <hr style="border: 0; border-top: 1px solid rgba(110,231,183,0.2); margin: 22px 0;">
-
-      <h3>Dorsa's Public Canvas</h3>
-      <p style="font-size: 12.5px;">Artwork shared by Dorsa for everyone to see:</p>
-      <img id="publicArtPreview" alt="Dorsa's public drawing"
-           style="width: 100%; border-radius: 16px; border: 1px solid rgba(110,231,183,0.25); display: none; margin-bottom: 10px;">
-      <div id="dorsaStudio" style="display: none;">
-        <button type="button" class="btn btn-outline" style="width: 100%; margin-bottom: 10px;" id="setPublicArtBtn">
-          Publish Current Canvas for Visitors
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- LETTERS -->
-  <div class="window" id="letters">
-    <div class="top-bar">
-      <button type="button" class="back" data-close>← Home</button>
-    </div>
-    <div class="content">
-      <h2>Send a Letter</h2>
-      <p>Write a message, secret, or anything you want me to read.</p>
-      <form id="letterForm">
-        <input type="text" id="senderName" placeholder="Your name (or Anonymous)">
-        <textarea id="letterText" required placeholder="Write your letter here..."></textarea>
-        <button type="submit" class="btn" style="width: 100%; padding: 12px;">Send Letter</button>
-      </form>
-      <div class="status-msg" id="letterStatus"></div>
     </div>
   </div>
 
@@ -739,14 +639,9 @@ textarea:focus, input:focus {
         <span>Total Page Views:</span>
         <strong id="viewCount" style="color: #4ade80; font-size: 18px;">Loading...</strong>
       </div>
-      <button type="button" class="btn" style="width: 100%; padding: 11px; margin-bottom: 14px;" id="openInboxBtn">
-        📬 View Received Letters &amp; Drawings
-      </button>
-      <div id="inboxContent" style="display: none;">
-        <h3>Received Letters</h3>
-        <div id="receivedLettersList"></div>
-        <h3 style="margin-top: 16px;">Received Drawings</h3>
-        <div id="receivedDrawingsList"></div>
+      <div class="item">
+        <span>Cloud Sync Status:</span>
+        <strong id="syncStatusText" style="color: #6ee7b7; font-size: 12px;">Local Mode</strong>
       </div>
     </div>
   </div>
@@ -754,10 +649,93 @@ textarea:focus, input:focus {
 
 <script>
 const ADMIN_PIN = "dorsa2026";
-const FORMSPREE_ENDPOINT = "";
+const FIREBASE_DB_URL = ""; // لینک دیتابیس Firebase خودت را اینجا بگذار تا تغییرات برای همه کاربران دنیا ذخیره شود
+
 let isUnlocked = false;
-const defaultNotes = ["May the Force be with you"];
 let toastTimer;
+
+const defaultData = {
+  notes: ["May the Force be with you"],
+  music: [
+    { title: "The Place I Left Behind", artist: "The Deep Dark Woods" },
+    { title: "I'm Gonna Be (500 Miles)", artist: "The Proclaimers" },
+    { title: "Love Song", artist: "Idles" },
+    { title: "Street Spirit (Fade Out)", artist: "Radiohead" },
+    { title: "Hotel California", artist: "Eagles" },
+    { title: "Crosses", artist: "José González" },
+    { title: "California Dreamin'", artist: "The Mamas & the Papas" }
+  ],
+  gallery: [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg",
+    "photo7.jpg"
+  ]
+};
+
+let siteData = loadLocalData();
+
+function loadLocalData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('dorsa_site_data_v2') || 'null');
+    if (saved && Array.isArray(saved.notes) && Array.isArray(saved.music) && Array.isArray(saved.gallery)) {
+      return saved;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(defaultData));
+}
+
+async function persistData() {
+  try {
+    localStorage.setItem('dorsa_site_data_v2', JSON.stringify(siteData));
+  } catch (e) {
+    showToast("حافظه مرورگر پر شده است");
+  }
+
+  const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+  if (cleanUrl) {
+    try {
+      await fetch(`${cleanUrl}/dorsaSpace.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(siteData)
+      });
+      showToast("ذخیره شد و برای همه به‌روز گردید ✓");
+    } catch (e) {
+      showToast("خطا در اتصال به سرور ابری");
+    }
+  } else {
+    showToast("ذخیره شد (برای همگام‌سازی همگانی، لینک Firebase را وصل کن)");
+  }
+}
+
+async function syncFromCloud() {
+  const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+  const statusEl = document.getElementById('syncStatusText');
+  if (!cleanUrl) {
+    if (statusEl) statusEl.textContent = "Local Only (Add Firebase URL)";
+    return;
+  }
+  try {
+    const res = await fetch(`${cleanUrl}/dorsaSpace.json`);
+    const remote = await res.json();
+    if (remote && typeof remote === 'object') {
+      siteData = {
+        notes: Array.isArray(remote.notes) ? remote.notes : defaultData.notes,
+        music: Array.isArray(remote.music) ? remote.music : defaultData.music,
+        gallery: Array.isArray(remote.gallery) ? remote.gallery : defaultData.gallery
+      };
+      try { localStorage.setItem('dorsa_site_data_v2', JSON.stringify(siteData)); } catch (e) {}
+      renderAll();
+    }
+    if (statusEl) statusEl.textContent = "Connected (Live for everyone)";
+  } catch (e) {
+    if (statusEl) statusEl.textContent = "Cloud Offline";
+  }
+}
 
 function showToast(msg) {
   const toast = document.getElementById('appToast');
@@ -765,25 +743,84 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2400);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderNotes() {
+  const list = document.getElementById('notesList');
+  if (!list) return;
+  list.innerHTML = siteData.notes.map((n, idx) => `
+    <div class="note-box">
+      <span>${escapeHtml(n)}</span>
+      ${isUnlocked ? `<button type="button" class="btn-danger" data-del-note="${idx}">×</button>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderMusic() {
+  const list = document.getElementById('musicList');
+  if (!list) return;
+  list.innerHTML = siteData.music.map((song, idx) => {
+    const q = encodeURIComponent(`${song.title} ${song.artist}`);
+    return `
+      <div class="item">
+        <span><strong>${escapeHtml(song.title)}</strong><br><small style="color:#86efac;">${escapeHtml(song.artist)}</small></span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <a class="btn" style="text-decoration:none;" target="_blank" rel="noopener"
+             href="https://www.google.com/search?q=${q}">Listen</a>
+          ${isUnlocked ? `<button type="button" class="btn-danger" data-del-song="${idx}">×</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  grid.innerHTML = siteData.gallery.map((src, idx) => `
+    <div class="gallery-card">
+      <img class="gallery-photo" src="${escapeHtml(src)}" alt="Photo ${idx + 1}">
+      ${isUnlocked ? `<button type="button" class="gallery-del" data-del-photo="${idx}">×</button>` : ''}
+    </div>
+  `).join('');
+}
+
+function syncAdminUI() {
+  document.querySelectorAll('.admin-only').forEach(el => {
+    el.style.display = isUnlocked ? 'block' : 'none';
+  });
+  document.querySelectorAll('.unlock-toggle').forEach(btn => {
+    btn.textContent = isUnlocked ? '🔓 Unlocked' : '🔒 Edit';
+  });
+  renderAll();
+}
+
+function renderAll() {
+  renderNotes();
+  renderMusic();
+  renderGallery();
 }
 
 function openApp(id) {
   document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
   const target = document.getElementById(id);
-  if (target) {
-    target.classList.add('active');
-    if (id === 'paint') initPaint();
-  }
+  if (target) target.classList.add('active');
 }
 
 function closeApp() {
   document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
 }
 
-document.addEventListener('click', function(e) {
+document.addEventListener('click', async function(e) {
   const appBtn = e.target.closest('.app[data-app]');
   if (appBtn) {
     if (appBtn.getAttribute('data-locked') === 'true') {
@@ -799,6 +836,50 @@ document.addEventListener('click', function(e) {
     return;
   }
 
+  const unlockBtn = e.target.closest('.unlock-toggle');
+  if (unlockBtn) {
+    if (!isUnlocked) {
+      const pin = prompt("Enter owner password:");
+      if (pin === ADMIN_PIN) {
+        isUnlocked = true;
+        syncAdminUI();
+      } else if (pin !== null) {
+        alert("Wrong password!");
+      }
+    } else {
+      isUnlocked = false;
+      syncAdminUI();
+    }
+    return;
+  }
+
+  const delNote = e.target.closest('[data-del-note]');
+  if (delNote) {
+    const idx = Number(delNote.getAttribute('data-del-note'));
+    siteData.notes.splice(idx, 1);
+    renderNotes();
+    await persistData();
+    return;
+  }
+
+  const delSong = e.target.closest('[data-del-song]');
+  if (delSong) {
+    const idx = Number(delSong.getAttribute('data-del-song'));
+    siteData.music.splice(idx, 1);
+    renderMusic();
+    await persistData();
+    return;
+  }
+
+  const delPhoto = e.target.closest('[data-del-photo]');
+  if (delPhoto) {
+    const idx = Number(delPhoto.getAttribute('data-del-photo'));
+    siteData.gallery.splice(idx, 1);
+    renderGallery();
+    await persistData();
+    return;
+  }
+
   const copyBtn = e.target.closest('[data-copy]');
   if (copyBtn) {
     const txt = copyBtn.getAttribute('data-copy');
@@ -807,6 +888,69 @@ document.addEventListener('click', function(e) {
     }
     copyBtn.textContent = 'Copied!';
     setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+  }
+});
+
+document.getElementById('addNoteBtn').addEventListener('click', async function() {
+  const input = document.getElementById('newNoteInput');
+  const val = input.value.trim();
+  if (!val) return;
+  siteData.notes.push(val);
+  input.value = '';
+  renderNotes();
+  await persistData();
+});
+
+document.getElementById('addSongBtn').addEventListener('click', async function() {
+  const titleEl = document.getElementById('newSongTitle');
+  const artistEl = document.getElementById('newSongArtist');
+  const title = titleEl.value.trim();
+  const artist = artistEl.value.trim();
+  if (!title || !artist) return;
+  siteData.music.push({ title, artist });
+  titleEl.value = '';
+  artistEl.value = '';
+  renderMusic();
+  await persistData();
+});
+
+function compressImageFile(file, maxWidth = 720, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('addPhotoBtn').addEventListener('click', async function() {
+  const fileInput = document.getElementById('newPhotoFile');
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) {
+    showToast("اول یک عکس انتخاب کن");
+    return;
+  }
+  try {
+    const compressed = await compressImageFile(file);
+    siteData.gallery.push(compressed);
+    fileInput.value = '';
+    renderGallery();
+    await persistData();
+  } catch (err) {
+    showToast("خطا در پردازش عکس");
   }
 });
 
@@ -840,226 +984,6 @@ if ('getBattery' in navigator) {
   }).catch(() => {});
 }
 
-function getNotes() {
-  try {
-    const raw = localStorage.getItem('dorsa_notes');
-    return raw ? JSON.parse(raw) : defaultNotes.slice();
-  } catch (err) {
-    return defaultNotes.slice();
-  }
-}
-
-function renderNotes() {
-  const list = document.getElementById('notesList');
-  if (!list) return;
-  list.innerHTML = getNotes().map(n => `<div class="note-box">${n}</div>`).join('');
-}
-renderNotes();
-
-document.getElementById('unlockBtn').addEventListener('click', function() {
-  if (!isUnlocked) {
-    const pin = prompt("Enter owner password:");
-    if (pin === ADMIN_PIN) {
-      isUnlocked = true;
-      document.getElementById('adminNoteArea').style.display = 'block';
-      this.textContent = '🔓 Unlocked';
-    } else if (pin !== null) {
-      alert("Wrong password!");
-    }
-  } else {
-    isUnlocked = false;
-    document.getElementById('adminNoteArea').style.display = 'none';
-    this.textContent = '🔒 Edit';
-  }
-});
-
-document.getElementById('addNoteBtn').addEventListener('click', function() {
-  const input = document.getElementById('newNoteInput');
-  const val = input.value.trim();
-  if (!val) return;
-  const notes = getNotes();
-  notes.push(val);
-  try { localStorage.setItem('dorsa_notes', JSON.stringify(notes)); } catch (err) {}
-  input.value = '';
-  renderNotes();
-});
-
-const canvas = document.getElementById('paintCanvas');
-const ctx = canvas.getContext('2d');
-let painting = false;
-let brushColor = '#4ade80';
-
-function initPaint() {
-  if (!canvas.dataset.ready) {
-    ctx.fillStyle = '#06120c';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    canvas.dataset.ready = "1";
-  }
-}
-
-document.querySelectorAll('[data-color]').forEach(el => {
-  el.addEventListener('click', function() {
-    brushColor = this.getAttribute('data-color');
-    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-    if (this.classList.contains('color-dot')) this.classList.add('active');
-  });
-});
-
-document.getElementById('clearCanvasBtn').addEventListener('click', function() {
-  ctx.fillStyle = '#06120c';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-});
-
-function canvasPoint(e) {
-  const rect = canvas.getBoundingClientRect();
-  const cx = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
-  const cy = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
-  return {
-    x: (cx - rect.left) * (canvas.width / rect.width),
-    y: (cy - rect.top) * (canvas.height / rect.height)
-  };
-}
-
-canvas.addEventListener('mousedown', e => { painting = true; drawAt(e); });
-window.addEventListener('mouseup', () => { painting = false; ctx.beginPath(); });
-canvas.addEventListener('mousemove', drawAt);
-canvas.addEventListener('touchstart', e => { painting = true; drawAt(e); }, { passive: false });
-window.addEventListener('touchend', () => { painting = false; ctx.beginPath(); });
-canvas.addEventListener('touchmove', drawAt, { passive: false });
-
-function drawAt(e) {
-  if (!painting) return;
-  if (e.cancelable) e.preventDefault();
-  const pt = canvasPoint(e);
-  ctx.lineWidth = brushColor === '#06120c' ? 14 : 3.5;
-  ctx.lineCap = 'round';
-  ctx.strokeStyle = brushColor;
-  ctx.lineTo(pt.x, pt.y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(pt.x, pt.y);
-}
-
-document.getElementById('downloadArtBtn').addEventListener('click', () => {
-  const a = document.createElement('a');
-  a.download = 'art-for-dorsa.png';
-  a.href = canvas.toDataURL();
-  a.click();
-});
-
-function getSavedItems(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || '[]');
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveItem(key, item) {
-  const arr = getSavedItems(key);
-  arr.unshift(item);
-  try {
-    localStorage.setItem(key, JSON.stringify(arr));
-  } catch (e) {}
-}
-
-function renderPublicArt() {
-  const img = document.getElementById('publicArtPreview');
-  if (!img) return;
-  try {
-    const pub = localStorage.getItem('dorsa_public_art');
-    if (pub) {
-      img.src = pub;
-      img.style.display = 'block';
-    }
-  } catch (e) {}
-}
-renderPublicArt();
-
-document.getElementById('setPublicArtBtn')?.addEventListener('click', () => {
-  try {
-    localStorage.setItem('dorsa_public_art', canvas.toDataURL('image/png'));
-    renderPublicArt();
-    document.getElementById('paintStatus').textContent = "Public canvas updated!";
-  } catch (e) {}
-});
-
-document.getElementById('sendArtBtn')?.addEventListener('click', async () => {
-  const painter = document.getElementById('painterName').value.trim();
-  const status = document.getElementById('paintStatus');
-  if (!painter) {
-    status.textContent = "Please enter your name first!";
-    return;
-  }
-  const image = canvas.toDataURL('image/png');
-  saveItem('dorsa_drawings', {
-    name: painter,
-    time: new Date().toLocaleString(),
-    image
-  });
-  status.textContent = `Saved from ${painter}!`;
-
-  if (FORMSPREE_ENDPOINT) {
-    try {
-      await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'Drawing', name: painter, image })
-      });
-    } catch (err) {}
-  }
-});
-
-document.getElementById('letterForm')?.addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const name = document.getElementById('senderName').value.trim() || 'Anonymous';
-  const message = document.getElementById('letterText').value.trim();
-  const status = document.getElementById('letterStatus');
-  if (!message) return;
-
-  saveItem('dorsa_letters', {
-    name,
-    message,
-    time: new Date().toLocaleString()
-  });
-
-  if (!FORMSPREE_ENDPOINT) {
-    status.textContent = "Letter saved!";
-    this.reset();
-    return;
-  }
-
-  status.textContent = "Sending...";
-  try {
-    await fetch(FORMSPREE_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'Letter', name, message })
-    });
-    status.textContent = "Sent to Dorsa!";
-    this.reset();
-  } catch (err) {
-    status.textContent = "Saved locally (Error sending online).";
-  }
-});
-
-document.getElementById('openInboxBtn')?.addEventListener('click', () => {
-  const box = document.getElementById('inboxContent');
-  box.style.display = box.style.display === 'none' ? 'block' : 'none';
-
-  const lettersEl = document.getElementById('receivedLettersList');
-  const letters = getSavedItems('dorsa_letters');
-  lettersEl.innerHTML = letters.length
-    ? letters.map(l => `<div class="note-box"><strong>${l.name}</strong> <small>(${l.time})</small><br>${l.message}</div>`).join('')
-    : '<p>No letters yet.</p>';
-
-  const artEl = document.getElementById('receivedDrawingsList');
-  const arts = getSavedItems('dorsa_drawings');
-  artEl.innerHTML = arts.length
-    ? arts.map(a => `<div class="note-box"><strong>From: ${a.name}</strong> <small>(${a.time})</small><br><img src="${a.image}" style="width:100%;border-radius:12px;margin-top:8px;"></div>`).join('')
-    : '<p>No drawings yet.</p>';
-});
-
 let secretTaps = 0;
 let secretTimer;
 document.getElementById('secretTitle').addEventListener('click', () => {
@@ -1083,6 +1007,9 @@ fetch('https://api.counterapi.dev/v1/dorsa_db_space_2026/visits/up')
     const el = document.getElementById('viewCount');
     if (el) el.textContent = "Offline / Local";
   });
+
+renderAll();
+syncFromCloud();
 </script>
 </body>
 </html>
